@@ -29,30 +29,28 @@ Serverless architecture is a cloud computing execution model where the cloud pro
 * **Observability & Monitoring** tracks application health, logs API activity, records agent trace execution, and collects performance metrics across distributed infrastructure.
 
 ### Project Focus
-* **Primary Use Case:** Migration of a legacy product management and inventory system from Firebase to an AWS serverless architecture. The project automates data extraction, secures user access, and provides AI-assisted product operations while retaining the original application UI/UX.
-* **Architecture Focus:** The implementation focuses on serverless, cost-effective, and highly scalable cloud patterns on AWS tailored for catalog and inventory operations:
-  * **Relational Data Storage:** Transitioning unstructured Firestore documents into a structured relational schema on Amazon Aurora Serverless v2.
-  * **Secure Multi-Role Access Control:** Custom user attributes (`custom:role`) integrated via Amazon Cognito to manage access tiers.
+* **Primary Use Case:** A serverless product management and inventory platform designed to automate catalog operations, secure multi-role access, and provide AI-assisted inventory management.
+* **Architecture Focus:** The implementation leverages serverless, cost-effective, and highly scalable cloud patterns on AWS tailored for catalog and inventory operations:
+  * **Relational Data Storage:** High-performance structured storage on Amazon Aurora Serverless v2.
+  * **Secure Multi-Role Access Control:** Custom user attributes integrated via Amazon Cognito to manage access tiers.
   * **AI Support Agent:** Amazon Bedrock integrated into the API layer to perform automated inventory queries and tool actions.
   * **Network Isolation:** Isolating microservices and database instances within a dedicated Virtual Private Cloud (VPC) Private Subnet.
 * **Target Audience:**
   * System administrators and catalog managers handling product inventories.
-  * Developers maintaining or extending Next.js serverless cloud solutions.
-  * Organizations seeking migration patterns from Firebase to AWS serverless stacks.
+  * Developers maintaining or extending Next.js serverless cloud solutions on AWS.
 
 ### Core Functional Components
 * **Authentication & Role Authorization** manages user sign-up, login, and JWT verification using AWS Amplify v6 and Amazon Cognito. Custom role attributes regulate UI capabilities and API route permissions.
-* **Data Migration Pipeline** extracts existing Firestore documents (`product` and `inventory` collections) into normalized JSON files for import into relational database schemas.
 * **Serverless Backend API** processes RESTful requests for product management, stock updates, and database transactions via AWS Lambda microservices hosted inside a private VPC subnet.
 * **AI Agent Integration** leverages Amazon Bedrock to support conversational product inquiries and automated database tool invocations.
 * **Observability & Log Aggregation** streams access logs, microservice execution logs, and AI agent execution traces into Amazon CloudWatch for centralized monitoring.
 
 ### Project Implementation Approach
-This system leverages AWS managed services to build a serverless architecture, replacing legacy Firebase dependencies:
+This system leverages managed AWS services to deliver a fully serverless, cloud-native application:
 
 * **Key Implementation Strategy:**
   * **AWS Amplify Hosting:** Deployment and hosting for the Next.js (App Router) frontend with Tailwind CSS styling.
-  * **Amazon Cognito:** Modernized authentication flow managing identity tokens and custom user roles (`custom:role`).
+  * **Amazon Cognito:** User authentication flow managing identity tokens and custom user roles.
   * **Amazon API Gateway:** Managed REST HTTP endpoints handling client requests and validating JWT bearer tokens.
   * **AWS Lambda:** Serverless microservices running backend logic inside a private subnet.
   * **Amazon Aurora Serverless v2 (MySQL):** High-availability relational database storing normalized product and inventory records.
@@ -61,8 +59,8 @@ This system leverages AWS managed services to build a serverless architecture, r
   * **Amazon CloudWatch:** Unified logging for API access logs, Lambda execution output, and Bedrock traces.
 
 * **Current Platform Capabilities:**
-  * User registration, authentication, and session handling using AWS Amplify v6 and Cognito.
-  * Product and inventory catalog browsing with preserved legacy UI/UX.
+  * User registration, authentication, and session handling using AWS Amplify and Cognito.
+  * Product and inventory catalog browsing and real-time updates.
   * Relational schema separation for product details and live stock quantities.
   * AI-assisted catalog queries using Amazon Bedrock agent integrations.
   * Centralized cloud logging across API, compute, and AI tiers.
@@ -77,13 +75,13 @@ This system leverages AWS managed services to build a serverless architecture, r
 ## About The Product Management System
 
 ### Project Overview
-The Product Management System migration modernizes a legacy-hosted catalog application into a serverless AWS infrastructure. 
+The Product Management System provides a modern cloud infrastructure designed to support scalable e-commerce catalog and inventory management workflows.
 
 * **Problem Statement:**
-  The legacy system relied on Firebase for authentication and unstructured Firestore storage. As operations expanded, managing multi-table transactional consistency across inventory levels, implementing fine-grained role-based access, and incorporating AI agent tools required a more flexible, cloud-native backend.
+  Modern inventory operations require predictable multi-table transactional consistency, granular role-based access control, and real-time AI assistance while ensuring strict network isolation and high availability.
 
 * **Solution:**
-  A full migration to an AWS serverless architecture utilizing Next.js (App Router), Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon Aurora Serverless v2, and Amazon Bedrock. This architecture enforces network isolation within a VPC, maintains original client UI components, and establishes structured relational schemas.
+  An AWS serverless architecture utilizing Next.js (App Router), Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon Aurora Serverless v2, and Amazon Bedrock. This architecture enforces network security within a VPC while providing low-latency catalog operations and conversational AI management tools.
 
 ---
 
@@ -96,7 +94,7 @@ The backend separates catalog and inventory data into two normalized relational 
 
 #### Application Technical Stack
 * **Frontend:** Next.js (App Router), React, Tailwind CSS
-* **Authentication Library:** AWS Amplify v6 (`@aws-amplify/auth`)
+* **Authentication Library:** AWS Amplify v6 
 * **Backend Runtime:** Node.js (AWS Lambda)
 * **Database Engine:** Amazon Aurora Serverless v2 (MySQL-compatible)
 * **API Specification:** REST APIs via Amazon API Gateway with Bearer JWT authorization
@@ -104,7 +102,7 @@ The backend separates catalog and inventory data into two normalized relational 
 ---
 
 ### System Architecture
-<img width="851" height="596" alt="image" src="https://github.com/user-attachments/assets/52e768de-6d9f-4082-abd5-7e6877114cfe" />
+<img width="851" height="596" alt="image" src="https://github.com/user-attachments/assets/5dc549d7-6f04-4904-8ec3-80e776c50431" />
 
 #### Architecture Components
 
